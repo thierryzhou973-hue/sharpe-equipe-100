@@ -1,0 +1,11 @@
+{
+  "name": "sharpe-equipe-100",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stratégie complète + 100 propositions + discussion-100 pour le concours Sharpe (make.fun)",
+  "scripts": {
+    "test": "node tests/smoke.test.mjs",
+    "smoke": "node tests/smoke.test.mjs"
+  }
+}
