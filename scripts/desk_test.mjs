@@ -39,11 +39,16 @@ function parseArgs(argv) {
     json: null,
     cache: join(REPO, 'desk', 'cache'),
     quiet: false,
+    public: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--quiet') {
       out.quiet = true;
+      continue;
+    }
+    if (a === '--public') {
+      out.public = true;
       continue;
     }
     const v = argv[++i];
@@ -183,13 +188,18 @@ async function main() {
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
   const markets = [];
-  for (let p = 0; p < Math.min(opts.k, deck.length); p++) {
-    const { sample, off, si } = deck[p];
-    markets.push(marketOfSample(rotatedPath(sample, off, startMs, `rotate-sample-${si}-off-${off}`)));
+  if (opts.public) {
+    // les 32 échantillons publics tels quels (168 h de chauffe + 336 h scorées), sans rotation
+    for (let p = 0; p < Math.min(opts.k, samples.length); p++) markets.push(marketOfSample(samples[p]));
+  } else {
+    for (let p = 0; p < Math.min(opts.k, deck.length); p++) {
+      const { sample, off, si } = deck[p];
+      markets.push(marketOfSample(rotatedPath(sample, off, startMs, `rotate-sample-${si}-off-${off}`)));
+    }
   }
   const dataHash = createHash('sha256').update(readFileSync(join(opts.data, readdirSync(opts.data).filter((n) => /^sample-.*\.json$/.test(n)).sort()[0]))).digest('hex').slice(0, 12);
   mkdirSync(opts.cache, { recursive: true });
-  const mode = `rotate${opts.k}-${opts.seed}-${dataHash}`;
+  const mode = opts.public ? `public${opts.k}-${dataHash}` : `rotate${opts.k}-${opts.seed}-${dataHash}`;
   const cacheFile = join(opts.cache, `head-books-${mode}.json`);
   let headBooks;
   const t0 = Date.now();

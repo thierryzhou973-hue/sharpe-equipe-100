@@ -62,3 +62,23 @@ node scripts/desk_test.mjs --k 32  --candidate /chemin/vers/variante/index.js   
 ```
 
 Provenance : `desk/engine.mjs`, `desk/head/`, `desk/samples/` copiés de `makedotfun/sharpe-climb` (MIT, make.fun).
+
+### Balayage complet sur les 32 échantillons publics (`--public`, head 6,700 / gross 0,547)
+
+55 variantes (26 réglages unitaires, 10 fenêtres momentum, 10 combinaisons, `base`), SE 0,02–0,05.
+Top mesuré : OUTER_HEAD_W 0,5 +0,080 ; REFERENCE 65 +0,067 ; BAND 1,8 +0,065 ; OUTER_HEAD_W 0,7 +0,062 ;
+NO_DRIFT 0,1 +0,050 ; LASTING 0,6 +0,046 ; RAW_HEAD_W 0,35 +0,045 ; PRIM_MOM 0,12 +0,042 ; SP_TILT 8 +0,039 ;
+ANCHOR_W 0,45 +0,032 ; HEAD_ANCHOR 0,3 +0,039. Pires : ANCHOR_W 0,0 −0,175 ; ANCHOR_W 0,1 −0,131 ; EVERY_24 −0,114 ;
+GROSS_BONUS x2 −0,069 ; EVERY_6 −0,070. `EXEC_GAMMA_22/31` = 0,000/SE 0,000 (constante non utilisée dans execution.js).
+
+Combinaisons (les gains s'additionnent sur public) : combo_all10 (OUTER_HEAD_W 0,5 + REFERENCE 65 + BAND 1,8 +
+NO_DRIFT 0,1 + LASTING 0,6 + ANCHOR_MOM 0,1 + SP_TILT 8 + SP_HL 240 + ANCHOR_W 0,45 + RAW_HEAD_W 0,35)
+**+0,165 (SE 0,053, 3,1σ)** ; combo_all8 +0,139 ; combo_top5 +0,114 ; combo_band_ref +0,095.
+
+**Vérification sur les 256 rotations** (`desk/results-256-combo-all10.json`) : combo_all10 → head 5,50 vs
+cand 5,44 → **Δ̂ −0,058, SE 0,028, t −11,94**, Δ̂(2× coûts) −0,059, gross 0,514, peek −0,000, Δ_s −0,057 →
+**REFUSED, 0 point**. Le gain public était du bruit d'échantillon : la barre réelle (Δ ≥ marge + 4,25·SE ≈ 0,42)
+n'a été approchée par aucune des ~85 variantes testées.
+
+Conclusion : le head `314aa82` est un optimum local très serré ; aucun changement testé ne franchit la barre.
+Le round `desk-sharpe-climb-20261224` (deadline 2026-12-31 12:00 UTC, head inchangé) reste ouvert.

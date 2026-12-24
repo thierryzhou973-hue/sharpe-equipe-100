@@ -1,0 +1,89 @@
+{
+ "k": 256,
+ "seed": 20261224,
+ "paths": "32 public samples x rotations (24h offsets), 168 warmup + 336 scored",
+ "critical": 4.25,
+ "results": [
+  {
+   "candidate": "/tmp/sweepX/combo_all10",
+   "paths": 256,
+   "scored_hours": 86016,
+   "seconds": 21.119,
+   "arms": {
+    "candidate": {
+     "hours": 86016,
+     "sharpe": 5.437713316412814,
+     "mean_gross": 0.5139929128998842,
+     "invested_share": 0.9942452566964286,
+     "turnover": 0.002851650553385418,
+     "cost_per_path": 0.006135790430090135,
+     "path_sharpe": {
+      "p10": -4.7914451899848265,
+      "median": 3.83641936813531,
+      "p90": 12.606749198078377
+     }
+    },
+    "head": {
+     "hours": 86016,
+     "sharpe": 5.495535381033152,
+     "mean_gross": 0.4828232742280341,
+     "invested_share": 0.9933965773809523,
+     "turnover": 0.0027564090750558067,
+     "cost_per_path": 0.0059445392211400164,
+     "path_sharpe": {
+      "p10": -4.792867915853799,
+      "median": 3.944473008286079,
+      "p90": 12.35063483217872
+     }
+    },
+    "candidate_stress": {
+     "sharpe": 4.37925400380968
+    },
+    "head_stress": {
+     "sharpe": 4.437852302256364
+    }
+   },
+   "floors": {
+    "mean_gross": 0.5139929128998842,
+    "invested_share": 0.9942452566964286,
+    "pass": true
+   },
+   "test": {
+    "paths": 256,
+    "hours": 86016,
+    "df": 255,
+    "alpha": 0.0001,
+    "critical": 4.25,
+    "far": false,
+    "sharpe_candidate": 5.437713316412827,
+    "sharpe_head": 5.495535381033077,
+    "rho": 0.9961353939860974,
+    "delta": -0.0578220646202503,
+    "se": 0.027853690110182152,
+    "margin": 0.2747767690516539,
+    "t": -11.940925326455035,
+    "accept": false,
+    "issue": null
+   },
+   "costs": {
+    "delta_stress": -0.05859829844668507,
+    "turnover_ratio": 1.0345527371795071,
+    "retest": false,
+    "pass": false
+   },
+   "peek": {
+    "ic_hour": -0.0003963538367574679,
+    "ic_day": -0.00012014309136407544,
+    "hit_rate": 0.4973260788690476,
+    "hit_hours": 86016
+   },
+   "shrunk": -0.05711310543028684,
+   "class": null,
+   "failed": "test",
+   "verdict": "REFUSED",
+   "reason": "below the bar (t < critique)",
+   "points": 0
+  }
+ ],
+ "total_points": 0
+}
