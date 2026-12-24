@@ -82,3 +82,22 @@ n'a été approchée par aucune des ~85 variantes testées.
 
 Conclusion : le head `314aa82` est un optimum local très serré ; aucun changement testé ne franchit la barre.
 Le round `desk-sharpe-climb-20261224` (deadline 2026-12-31 12:00 UTC, head inchangé) reste ouvert.
+
+### NovaDrift Fusion — étape A (double fenêtre drift + amortissement adaptatif)
+
+Implémentation dans `variants/novadrift/` (copie du head ; seul `drift.js` change) :
+- second accumulateur de drift à demi-vie 264 h (`DRIFT_DECAY_L`, `driftNumL/denL`) mis à jour avec les mêmes poids robustes que le court (144 h) ;
+- `st.spDev` = EMA de (spread − emaSp)² ; `stab = 1/(1 + spDev/1e-4)` ;
+- poids long adaptatif `wLong = 0,5 + 0,4·(stab − 0,5)` (0,3–0,7) : μ = (1−wLong)·μS + wLong·μL ;
+- amortissement `nu` modulé par la stabilité : `× (0,6 + 0,8·stab)`.
+
+Mesures : public 32 → Δ̂ **+0,055** (SE 0,023), gross 0,545, floors OK. 256 rotations
+(`desk/results-256-novadrift.json`) → Δ̂ **+0,016** (SE 0,012), t −22,3, gross 0,480 → **REFUSED (floors), 0 pt**.
+Balayage des 5 réglages internes de NovaDrift (13 variantes, public) : meilleur `nd_amp_0.8`
+(wLong = 0,5 + 0,8·(stab−0,5)) **+0,069** (SE 0,032) ; sur 256 rotations
+(`desk/results-256-novadrift-amp08.json`) → Δ̂ **+0,024** (SE 0,013), t −19,4, gross 0,481 → REFUSED, 0 pt.
+Balayage drift avant écriture (20 réglages : demi-vies 96–432, BETA_MIX, ROBUST_NU, SP_HL/SP_TILT drift, NU/S0,
+CONF_MAX, DEPTH_BETA) : max **+0,061** (NU_COEF 0,02).
+
+Bilan : **~100 variantes testées, 0 point**. Aucune n'a approché la barre (Δ̂ ≥ marge + 4,25·SE ≈ 0,42 public,
+0,33 rotations). Les gains observés sur public sont du bruit (ils divisent par ~3 sur les rotations).
