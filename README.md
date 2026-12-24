@@ -45,3 +45,10 @@ Variante dans le zip : `repo-sharpe/strategy/index.js.patched` (vol-targeting 1,
 2. **Exécutable et testé** : `package.json` + `tests/smoke.test.mjs` (Node 22, `node tests/smoke.test.mjs`).
 3. **Index** : `index.md` + `scripts/build_index.py`.
 4. **README** : ce fichier.
+
+## Test du desk (256 marchés synthétiques)
+
+Voir `docs/DESK-TEST.md`. Harnais : `node scripts/desk_test.mjs --k 256 --candidate variants/index.patched.js`.
+Mesuré : variante vol-targeting refusée (Δ̂ −0,088, SE 0,018, t −20,65 ; gross 0,480 < plancher 0,5) → 0 point ;
+26 variantes d'un paramètre, meilleur Δ̂ +0,090 → 0 point. Barème réel : points = 1/2/3/5/8 par changement crédité
+(classe du gain rétréci), 8 max par changement → 10,5 pts = au moins deux changements crédités.

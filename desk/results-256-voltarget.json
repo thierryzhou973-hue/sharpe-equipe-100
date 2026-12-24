@@ -1,0 +1,89 @@
+{
+ "k": 256,
+ "seed": 20261224,
+ "paths": "32 public samples x rotations (24h offsets), 168 warmup + 336 scored",
+ "critical": 4.25,
+ "results": [
+  {
+   "candidate": "/home/user/Doubao/chats/38435710168663042/sharpe-equipe-100/variants/index.patched.js",
+   "paths": 256,
+   "scored_hours": 86016,
+   "seconds": 27.43,
+   "arms": {
+    "candidate": {
+     "hours": 86016,
+     "sharpe": 5.407714064694407,
+     "mean_gross": 0.4804073610258349,
+     "invested_share": 0.9933965773809523,
+     "turnover": 0.0029132293875558063,
+     "cost_per_path": 0.006395812173687956,
+     "path_sharpe": {
+      "p10": -4.959307792531879,
+      "median": 3.8605207091744402,
+      "p90": 12.181989203873696
+     }
+    },
+    "head": {
+     "hours": 86016,
+     "sharpe": 5.495535381033152,
+     "mean_gross": 0.4828232742280341,
+     "invested_share": 0.9933965773809523,
+     "turnover": 0.0027564090750558067,
+     "cost_per_path": 0.0059445392211400164,
+     "path_sharpe": {
+      "p10": -4.792867915853799,
+      "median": 3.944473008286079,
+      "p90": 12.35063483217872
+     }
+    },
+    "candidate_stress": {
+     "sharpe": 4.2652954245002
+    },
+    "head_stress": {
+     "sharpe": 4.437852302256364
+    }
+   },
+   "floors": {
+    "mean_gross": 0.4804073610258349,
+    "invested_share": 0.9933965773809523,
+    "pass": false
+   },
+   "test": {
+    "paths": 256,
+    "hours": 86016,
+    "df": 255,
+    "alpha": 0.0001,
+    "critical": 4.25,
+    "far": false,
+    "sharpe_candidate": 5.407714064694338,
+    "sharpe_head": 5.495535381033077,
+    "rho": 0.9989694893141299,
+    "delta": -0.08782131633873913,
+    "se": 0.01755747535203694,
+    "margin": 0.2747767690516539,
+    "t": -20.652062903128382,
+    "accept": false,
+    "issue": null
+   },
+   "costs": {
+    "delta_stress": -0.1725568777562012,
+    "turnover_ratio": 1.056892974964837,
+    "retest": false,
+    "pass": false
+   },
+   "peek": {
+    "ic_hour": 0.0006033402469042564,
+    "ic_day": 0.013037608088099315,
+    "hit_rate": 0.49965075315840624,
+    "hit_hours": 65856
+   },
+   "shrunk": -0.08739028655464648,
+   "class": null,
+   "failed": "floors",
+   "verdict": "REFUSED",
+   "reason": "floors (exposition sous les planchers)",
+   "points": 0
+  }
+ ],
+ "total_points": 0
+}
