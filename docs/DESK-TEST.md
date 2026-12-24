@@ -101,3 +101,15 @@ CONF_MAX, DEPTH_BETA) : max **+0,061** (NU_COEF 0,02).
 
 Bilan : **~100 variantes testées, 0 point**. Aucune n'a approché la barre (Δ̂ ≥ marge + 4,25·SE ≈ 0,42 public,
 0,33 rotations). Les gains observés sur public sont du bruit (ils divisent par ~3 sur les rotations).
+
+### Piste structurelle : réversion après saut / choc de profondeur (résultat négatif, 32 échantillons)
+
+Étude d'événements (32 échantillons, rendement futur démoyené) :
+- saut HAUT > 3σ en 1 h → −0,30 % à 6 h (t −2,31), −0,55 % à 24 h (t −2,51, n 259), −0,48 % à 48 h (t −1,63) ;
+- saut BAS < −3σ → +0,10 % à 6 h (t 0,79), −0,17 % à 24 h (t −0,76) : rien ;
+- choc de profondeur (|z| > 3 sur log profondeur) → aucun signal (|t| < 0,6, n 21-22).
+Backtest du sleeve réversion post-saut haussier (poids −1 pendant 12/24/48 h, coûts 5 bps/turnover) :
+Sharpe moyen **négatif** dans tous les réglages (thr 2,5 : −0,69/−1,09/−1,25 ; thr 3,0 : −0,07/−0,77/−0,96 ;
+thr 3,5 : −0,56/−0,93/−1,82). Le signal brut ne paie pas ses coûts → non intégrable.
+
+**Bilan final : ~100 variantes + 2 pistes structurelles (NovaDrift, réversion après saut) → 0 point.**
