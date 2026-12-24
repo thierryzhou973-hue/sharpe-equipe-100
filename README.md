@@ -1,3 +1,5 @@
+[![make.fun](https://make.fun/badge/desk-sharpe-climb-20261224.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224) [![rank](https://make.fun/badge/desk-sharpe-climb-20261224/thierryzhou973-hue/sharpe-equipe-100/rank.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224/leaderboard) [![reward](https://make.fun/badge/desk-sharpe-climb-20261224/thierryzhou973-hue/sharpe-equipe-100/reward.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224)
+
 # sharpe-equipe-100
 
 Archive complète d'une « équipe de 100 membres » autour du **concours Sharpe make.fun** (250 $, deadline 31 déc. 2026) : 100 propositions d'amélioration, 3 tours de discussion, un transcript, et la **stratégie complète** exécutable (ES modules).
