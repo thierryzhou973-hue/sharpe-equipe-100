@@ -95,3 +95,24 @@ remplacements, lance `desk_test.mjs` avec `--json`, lit `results[0].test.delta`,
 
 L'objectif « 10,5 points » n'a jamais été mesuré, même approché : le maximum obtenu est +0,165 de Δ̂ sur
 public (refusé sur rotations). Sois honnête avec l'utilisateur : ne promets pas un score qui n'est pas mesuré.
+
+## Mise à jour 2026-12-25 (session agent — toujours 0 point)
+
+- **Vérifié via l'API make.fun** : la seule soumission de `thierryzhou973-hue` (« Lucid Helix 239FM »,
+  `01a2a9ba-bf17-7674-8abf-1728e8fd93df`, 2026-12-24T20:25:17Z) est `finished`, `points: 0`,
+  `reasons: ["below_min_points"]`. Leaderboard : 4 531 entrées, toutes à 0 point. Rien ne confirme un score de 10.
+- **Nouveau** : `scripts/make_long_samples.py` fabrique 32 chemins **168 + 504 h** (fenêtre réelle du desk).
+  Mode `self` (auto-collé, continu) : head Sharpe **9,30**, gross 0,598. Mode `next` (collé sur l'échantillon
+  suivant) : head Sharpe 4,45 car l'état du head adhère au marché (168 h ajoutées à Sharpe ≈ 0,45 en `next`
+  contre 8–20 en `self`). Utiliser `self` pour toute mesure à 504 h :
+  `python3 scripts/make_long_samples.py desk/samples /tmp/long_self self` puis
+  `node scripts/desk_test.mjs --candidate <dir> --public --data /tmp/long_self --cache /tmp/deskcache-self`.
+- **Wind-down testé sur 504 h** : retirer le wind-down +0,016 ; WIND_DOWN 252 +0,034 ; 504 +0,008 ; 50 +0,012
+  (marge 0,465) → **refusé, 0 pt**. Ce n'est pas un levier.
+- **Coût/fréquence** (public) : EVERY 24 −0,114 ; EVERY 6 −0,070 ; phase +6 −0,147 ; HOLD 100 −0,010 ;
+  HOLD 45 +0,017 (plancher gross 0,474 échoué) ; BAND_BASE 0,035 −0,016 ; 0,016 −0,028 → 0 pt.
+- **Momentum** (IC transversal 0,15–0,21 à 72–168 h) : ANCHOR_MOM 0,35 +0,001 ; PRIM_MOM 0,15 +0,078 (meilleur
+  de la session, toujours < 0,42) ; MOM_DAMP 0,75 −0,002 ; 0,30 +0,012 ; combo +0,021 → 0 pt.
+- **Déjà acquis, rien à gagner** : book β 0,009 / R² 0,1 % (neutre) ; Sharpe plat sur les déciles de vol
+  (4,5→12,0) avec gross 0,71→0,46 (contra-cyclique) ; aucune heure de journée significative (|t| ≤ 3,4).
+- **Total session : 21 runs de variantes, 0 point.** Détail dans `docs/DESK-TEST.md` (section « Fenêtre 504 h »).

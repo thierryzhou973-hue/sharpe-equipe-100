@@ -113,3 +113,67 @@ Sharpe moyen **négatif** dans tous les réglages (thr 2,5 : −0,69/−1,09/−
 thr 3,5 : −0,56/−0,93/−1,82). Le signal brut ne paie pas ses coûts → non intégrable.
 
 **Bilan final : ~100 variantes + 2 pistes structurelles (NovaDrift, réversion après saut) → 0 point.**
+
+### Fenêtre 504 h, wind-down et coûts (session du 2026-12-25)
+
+Le harnais local ne score que 336 h (`--public` ou rotations) : dans `joint-book.js`,
+`left = min(1, max(0.1, (WINDOW - elapsed) / WIND_DOWN))` avec `elapsed ≤ 335` reste à 1, donc le wind-down
+(`WIND_DOWN = 100`, actif à partir de `elapsed = 404`) ne se déclenche **jamais** localement.
+
+**Outil** : `scripts/make_long_samples.py <src> <dst> [self|next]` construit 32 chemins de 672 h
+(168 chauffe + 504 scorées, schéma `sharpe-climb/sample/v1`), utilisables tels quels avec
+`node scripts/desk_test.mjs --candidate <dir> --public --data <dst> --cache <tmp>`.
+
+| jeu 672 h | construction | head Sharpe | gross | investi |
+|---|---|---|---|---|
+| `self` | chaque échantillon prolongé par ses propres heures 168..335 (continu) | **9,30** | 0,598 | 99,6 % |
+| `next` | prolongé par les heures 168..335 de l'échantillon (i+1) % 32 | **4,45** | 0,589 | 99,6 % |
+
+En mode `next`, les 168 h ajoutées donnent un Sharpe de **≈ 0,45** (moyenne 0,10 bp/h) alors que les mêmes heures en
+auto-collé donnent 8–20 : l'état du head (drift, anchor, QP, chall) adhère au marché et met plus de 168 h à se
+réadapter à un autre échantillon. Un collage entre échantillons ne juge donc pas une stratégie ; le mode `self` est
+l'approximation retenue (répétition de données, à lire comme un proxy de la fenêtre 504 h, pas comme le desk).
+
+**Wind-down sur `self`** (32 chemins, marge c = 0,465) :
+
+| variante | Δ̂ | SE | verdict |
+|---|---|---|---|
+| retiré (`left = 1`) | +0,016 | 0,020 | refusé (t −22,5) |
+| `WIND_DOWN = 252` | +0,034 | 0,042 | refusé (t −10,2) |
+| `WIND_DOWN = 504` | +0,008 | 0,104 | refusé (t −4,4) |
+| `WIND_DOWN = 50` | +0,012 | 0,016 | refusé (t −27,6) |
+
+Le wind-down est un levier quasi nul (|Δ̂| ≤ 0,04) : ce n'est pas la piste à creuser.
+
+**Coûts** (32 échantillons publics, 16 128 h scorées, head) : mouvement brut 1,075 bp/h, coût 0,156 bp/h
+(14,5 %), net 0,919 bp/h. Le turnover est concentré sur deux heures : `j % 24 = 0` (3,11 % du book, 1,58 bp de coût)
+et `j % 24 = 12` (2,00 %, 1,04 bp) ; les 22 autres heures ≈ 0. Chaque bp/h de moyenne vaut ≈ +5 de Sharpe annualisé.
+
+| variante (public) | Δ̂ | note |
+|---|---|---|
+| `EVERY = 24` | −0,114 | |
+| `EVERY = 6` | −0,070 | |
+| décision décalée (`(hourOfDay + 6) % 12`) | −0,147 | |
+| `HOLD = 100` | −0,010 | turnover 1,24× |
+| `HOLD = 45` | +0,017 | gross 0,474 → plancher échoué |
+| `BAND_BASE = 0,035` | −0,016 | |
+| `BAND_BASE = 0,016` | −0,028 | |
+
+Réduire la fréquence ou élargir la bande ne rend pas le coût : toutes ≤ 0 (ou plancher échoué).
+
+**Ce qui est déjà acquis par le head (rien à y gagner)** :
+- exposition : β du book sur le marché 0,009, R² 0,1 %, Σw moyen 0,008 (|β| ≤ 0,04 par heure de jour) → déjà neutre ;
+- volatilité : Sharpe par décile de vol réalisée passée (24 h) = 4,5 / 7,6 / 8,9 / 5,8 / 5,5 / 6,5 / 2,6 / 12,0 / 6,8 / 7,0
+  et gross 0,71 → 0,46 : le book est déjà contra-cyclique, cohérent avec le refus du vol-targeting ;
+- heure de la journée : aucune heure significative (|t| ≤ 3,4 sur 24 tests ; max h2 +3,19 bp t 3,38, h8 +3,02 t 2,86).
+
+**IC transversal multi-horizons** (32 échantillons, Spearman par heure, t sur 32 chemins) : le momentum est fort à
+72–168 h — `ret168` : 0,039 (6 h) / 0,082 (24 h) / 0,150 (72 h) / 0,212 (168 h) ; `ret336` : 0,052 / 0,107 / 0,188 ;
+`ret72` : 0,023 / 0,057 / 0,103 / 0,180. Le reste est faible : `hl24` ≤ 0,028, `co` ≤ 0,022, `gap` ≤ 0,006,
+`dlogdep24` ≤ 0,035, `spread` −0,014 à −0,089 (et `ret336` à 168 h non calculable, fenêtre tronquée).
+Variantes « part momentum » (public) : `ANCHOR_MOM 0,35` +0,001 ; `PRIM_MOM 0,15` **+0,078** (turnover 1,00×,
+planchers ok) ; `MOM_DAMP 0,75` −0,002 ; `MOM_DAMP 0,30` +0,012 ; combo `ANCHOR_MOM 0,35 + PRIM_MOM 0,15` +0,021.
+Toutes très loin de la barre (Δ ≥ 0,42 public).
+
+**Bilan 2026-12-25 : 21 runs de variantes cette session (5 wind-down sur `next`, 4 sur `self`, 7 coût/fréquence,
+5 momentum) → 0 point. Total ≈ 120 variantes mesurées, 0 crédit.**
